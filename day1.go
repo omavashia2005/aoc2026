@@ -51,7 +51,6 @@ func main() {
 	for i := 1; i<=2; i++{
 
 		for _, bucket := range buckets[i]{
-			fmt.Println(bucket)
 			res = res * bucket
 		}
 	}
