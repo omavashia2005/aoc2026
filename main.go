@@ -7,10 +7,17 @@ import (
 
 func main() {
 	a := os.Args[1]
-	fmt.Println(a)
-	if a == "day1" {
+	fmt.Println("Now running solution for:", a)
+	fmt.Println("******************************")
+
+	switch a {
+	case "day1":
 		day1()
-	} else if a == "day2" {
+	case "day2":
 		day2()
+	case "day3":
+		day3()
+	default:
+
 	}
 }
