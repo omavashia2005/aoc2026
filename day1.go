@@ -5,14 +5,10 @@ import (
 	"fmt"
 	"os"
 	"strconv"
-	// "slices"
-	// "sort"
-	//
-	// "github.com/go-playground/validator/v10/translations/fr"
 )
 
-func main() {
-	file, err := os.Open("input.txt")
+func day1() {
+	file, err := os.Open("inputs/day1.txt")
 	if err != nil {
 		panic(err)
 	}
@@ -39,21 +35,39 @@ func main() {
 	var res uint64
 	res = 1
 
+	n := 0
+
 	for i := 7; i >= 6; i-- {
 
-		for _, bucket := range buckets[i]{
+		for _, bucket := range buckets[i] {
 			res = res * bucket
+			n += 1
+			if n == 0 {
+				break
+			}
+		}
+
+		if n == 0 {
+			break
 		}
 	}
 	fmt.Println(res)
 	res = 1
+	n = 1
 
-	for i := 1; i<=2; i++{
+	for i := 1; i <= 2; i++ {
 
-		for _, bucket := range buckets[i]{
+		for _, bucket := range buckets[i] {
 			res = res * bucket
+			n += 1
+			if n == 0 {
+				break
+			}
+
+		}
+		if n == 0 {
+			break
 		}
 	}
 	fmt.Println(res)
-
 }
