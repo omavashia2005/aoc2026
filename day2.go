@@ -2,7 +2,6 @@ package main
 
 import (
 	"bufio"
-	"fmt"
 	"os"
 	"strings"
 )
@@ -37,6 +36,10 @@ func day2() {
 	distance := 0
 	counter := map[string]int{}
 
+	maxDistance := 0
+	cols := []string{"r", "v", "b", "g", "y", "o"}
+	curColor := "r"
+
 	for _, m := range p {
 		counter[m] += 1
 		incoming := colors[m]
@@ -50,12 +53,6 @@ func day2() {
 			cur = incoming
 		}
 	}
-
-	fmt.Println("Part 1:", distance)
-
-	maxDistance := 0
-	cols := []string{"r", "v", "b", "g", "y", "o"}
-	curColor := "r"
 
 	for i := range 6{
 
@@ -84,6 +81,4 @@ func day2() {
 		}
 
 	}
-
-	fmt.Println("Part 2:", maxDistance)
 }
