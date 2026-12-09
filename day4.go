@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"strings"
 )
 
 func day4() {
@@ -19,22 +18,24 @@ func day4() {
 
 	sc := bufio.NewScanner(file)
 
-	var barcodes [][]string
 	scanned := ""
-
-	for sc.Scan() {
-		scanned = sc.Text()
-		barcodes = append(barcodes, strings.Split(scanned, ""))
-	}
+	s := ""
 
 	total := 0
-	for _, barcode := range barcodes {
-		total += checkInstLength(barcode)
+	for sc.Scan() {
+		scanned = sc.Text()
+		total += checkInstLength(scanned)
+		s += scanned
+		
 	}
+
 	fmt.Println("TOTAL: ", total)
+
+	p2 := checkInstLength(s)
+	fmt.Println(p2)
 }
 
-func checkInstLength(barcode []string) int {
+func checkInstLength(barcode string) int {
 
 	instLength := 1
 	for {
@@ -46,7 +47,7 @@ func checkInstLength(barcode []string) int {
 
 }
 
-func checkMatch(instLength int, barcode []string) bool {
+func checkMatch(instLength int, barcode string) bool {
 
 	var instruction []string
 	for _ = range instLength {
@@ -57,15 +58,15 @@ func checkMatch(instLength int, barcode []string) bool {
 
 		// if the code and instruction are equal OR the code is "?",
 		// we can just move ahead
-		if bar == instruction[i%instLength] {
+		if string(bar) == instruction[i%instLength] {
 			continue
 		}
-		if bar == "?" {
+		if string(bar) == "?" {
 			continue
 		}
 		// instruction is unknown (?), then put the known color there
 		if instruction[i%instLength] == "?" {
-			instruction[i%instLength] = bar
+			instruction[i%instLength] = string(bar)
 			continue
 		}
 		return false
