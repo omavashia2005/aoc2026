@@ -31,7 +31,6 @@ func day5() {
 	// fmt.Println(buttons)
 
 	nums := someFunc("0", "[]", -0)
-	fmt.Println(nums)
 
 	sum := 0
 	seen := make(map[int]int)
@@ -43,10 +42,9 @@ func day5() {
 		}
 		seen[n] += 1
 		sum += n
-		fmt.Println(n)
 	}
 
-	fmt.Println(sum)
+	fmt.Println("part 1:", sum)
 
 }
 
