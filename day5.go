@@ -10,26 +10,6 @@ var BUTTONS = []string{"[*6]", "[1->9]", "[9]", "[3]", "[0->4]", "[oct]", "[bksp
 
 func day5() {
 
-	// file, err := os.Open("inputs/day5.txt")
-	//
-	// if err != nil {
-	// 	panic(err)
-	// }
-	//
-	// defer file.Close()
-	//
-	// sc := bufio.NewScanner(file)
-	//
-	// scanned := ""
-	// var buttons []string
-	//
-	// for sc.Scan() {
-	// 	scanned = sc.Text()
-	// 	buttons = append(buttons, scanned)
-	// }
-	//
-	// fmt.Println(buttons)
-
 	nums := someFunc("0", "[]", -0)
 
 	sum := 0
@@ -53,20 +33,23 @@ func someFunc(res, button string, depth int) []string {
 	switch button {
 	case "[*6]":
 		resInt, _ := strconv.Atoi(res)
-		res = strconv.Itoa(resInt * 6)
+		t := strconv.Itoa(resInt * 6)
+		if len(t) < 4 {
+			res = strconv.Itoa(resInt * 6)
+		}
 	case "[1->9]":
 		res = strings.ReplaceAll(res, "1", "9")
 	case "[9]":
 		if res == "0" {
 			res = "9"
-		} else {
+		} else if len(res) < 4 {
 			res += "9"
 		}
 
 	case "[3]":
 		if res == "0" {
 			res = "3"
-		} else {
+		} else if len(res) < 4 {
 			res += "3"
 		}
 
@@ -74,7 +57,11 @@ func someFunc(res, button string, depth int) []string {
 		res = strings.ReplaceAll(res, "0", "4")
 	case "[oct]":
 		resInt, _ := strconv.Atoi(res)
-		res = strconv.FormatInt(int64(resInt), 8)
+		t := strconv.FormatInt(int64(resInt), 8)
+		if len(t) < 4 {
+			res = strconv.FormatInt(int64(resInt), 8)
+		}
+
 	case "[bksp]":
 		if len(res) >= 2 {
 			res = res[:len(res)-1]
@@ -86,14 +73,18 @@ func someFunc(res, button string, depth int) []string {
 		res = strconv.Itoa(resInt / 3)
 	case "[*5]":
 		resInt, _ := strconv.Atoi(res)
-		res = strconv.Itoa(resInt * 5)
+		t := strconv.Itoa(resInt * 5)
+		if len(t) < 4 {
+			res = strconv.Itoa(resInt * 5)
+		}
+
 	default:
 
 	}
 
-	if depth == 3 {
-		return []string{res}
-	}
+	// if depth == 3 {
+	// 	return []string{res}
+	// }
 
 	var nums []string
 
