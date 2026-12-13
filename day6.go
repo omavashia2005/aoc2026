@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"slices"
 	"strconv"
 	"strings"
 )
@@ -59,7 +58,7 @@ func day6() {
 	diameter := -1
 	center := 0
 	for key, _ := range graph {
-		maxLevel := bfs(key, graph)
+		maxLevel, _ := bfs(key, graph)
 		diameter = max(diameter, maxLevel)
 		if minMaxLevel > maxLevel {
 			center = key
@@ -67,26 +66,79 @@ func day6() {
 		}
 	}
 
-	fmt.Println(center, diameter, len(graph))
+	fmt.Println("PART ONE:", center)
 
-	for key, value := range graph {
-		if len(value) == 2 {
-			fmt.Println(key)
-		}
+	// run bfs from 411 and 1206 and record distances
+	coords := map[int][]int{
+		411:  {0, 0},
+		1206: {40, 0},
+		579:  {0, 40},
+		174:  {40, 40},
 	}
 
-	// coords := map[int][]int{
-	// 	411:  []int{0, 0},
-	// 	1206: []int{40, 0},
-	// 	579:  []int{0, 40},
-	// 	174:  []int{40, 40},
-	// }
+	_, d1 := bfs(411, graph)
+	_, d2 := bfs(1206, graph)
 
+	for node := range graph {
+		x := (d1[node] - d2[node] + 40) / 2
+		y := d1[node] - x
 
+		coords[node] = []int{x, y}
+	}
+	for _, id := range []int{1, 2, 3, 2026} {
+		fmt.Println(id, d1[id], d2[id], coords[id])
+	}
+
+	// test and apply rotation and transformations
+
+	orientations := [][]int{
+		{
+			1, 1,
+		},
+		{
+			-1, 1,
+		},
+		{
+			-1, -1,
+		},
+		{
+			1, -1,
+		},
+	}
+
+	for i := 0; i < 8; i++ {
+		o := orientations[i%4]
+
+		transform := func(node int) (int, int) {
+			x, y := coords[node][0], coords[node][1]
+
+			if i >= 4 {
+				x, y = y, x
+			}
+
+			return o[0] * x, o[1] * y
+		}
+
+		x1, y1 := transform(1)
+		x2, y2 := transform(2)
+		x3, y3 := transform(3)
+
+		dx := 47 - x1
+		dy := 30 - y1
+
+		if x2+dx == 29 && y2+dy == 59 && x3+dx == 56 && y3+dy == 35 {
+
+			x, y := transform(2026)
+			fmt.Println(x+dx, y+dy)
+			coords[2026] = []int{x + dx, y + dy}
+			break
+		}
+
+	}
 
 }
 
-func bfs(node int, graph map[int][]int) int {
+func bfs(node int, graph map[int][]int) (int, map[int]int) {
 
 	visited := map[int]bool{
 		node: true,
@@ -94,6 +146,7 @@ func bfs(node int, graph map[int][]int) int {
 
 	q := []int{node}
 	order := []int{}
+	distances := map[int]int{node: 0}
 
 	maxLevel := -1
 
@@ -109,6 +162,7 @@ func bfs(node int, graph map[int][]int) int {
 
 			for _, neighbor := range graph[curNode] {
 				if visited[neighbor] == false {
+					distances[neighbor] = distances[curNode] + 1
 					visited[neighbor] = true
 					q = append(q, neighbor)
 				}
@@ -118,50 +172,5 @@ func bfs(node int, graph map[int][]int) int {
 
 	}
 
-	return maxLevel
+	return maxLevel, distances
 }
-
-func bfs2(source, target int, graph map[int][]int) []int {
-	visited := map[int]bool{
-		source: true,
-	}
-
-	q := []int{source}
-	order := []int{source}
-	parent := map[int]int{}
-
-	for len(q) > 0 {
-
-		levelSize := len(q)
-
-		for range levelSize {
-			curNode := q[0]
-			q = q[1:]
-
-			for _, neighbor := range graph[curNode] {
-				if visited[neighbor] == false {
-					visited[neighbor] = true
-					q = append(q, neighbor)
-					parent[neighbor] = curNode
-					if neighbor == target {
-						order := []int{target}
-
-						for cur := target; cur != source; {
-							cur = parent[cur]
-							order = append(order, cur)
-						}
-
-						slices.Reverse(order)
-						return order
-					}
-				}
-			}
-
-		}
-
-	}
-
-	return order
-
-}
-
