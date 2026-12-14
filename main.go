@@ -23,6 +23,9 @@ func main() {
 		day5()
 	case "day6":
 		day6()
+	case "day7":
+		day7()
+
 	default:
 
 	}
