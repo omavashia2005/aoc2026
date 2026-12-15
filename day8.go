@@ -26,12 +26,8 @@ func day8() {
 			d := i - len(seed)
 			k := int(math.Sqrt(float64(2 * d)))
 
-			for k*(k-1)/2 < d {
+			for k*(k+1)/2 < d {
 				k++
-			}
-
-			for k*(k-1)/2 >= d {
-				k--
 			}
 
 			offset := d - k*(k-1)/2 - 1
