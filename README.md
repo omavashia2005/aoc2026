@@ -1,6 +1,11 @@
-Advent of Code 2026
+### Advent of Code 2026
 
-Run with 
+From project root, run any day N with:
 ```go
-go run day_n.go
+go run . day[N]
+```
+
+For example, 
+```go
+go run . day5
 ```
