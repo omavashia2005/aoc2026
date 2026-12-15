@@ -25,10 +25,10 @@ func day7() {
 		s := sc.Text()
 
 		fields := strings.Fields(s)
-		curFind := fields[0]
+		field := fields[0]
 
 		if fields[2] == "between" {
-			graph[curFind] = []string{
+			graph[field] = []string{
 				"between",
 				fields[3],
 				fields[5],
@@ -37,14 +37,14 @@ func day7() {
 		} else if fields[2] == "at" {
 			coords := strings.Split(fields[3], ",")
 
-			graph[curFind] = []string{
+			graph[field] = []string{
 				"at",
 				coords[0],
 				coords[1],
 			}
 
 		} else if fields[3] == "from" {
-			graph[curFind] = []string{
+			graph[field] = []string{
 				fields[2],
 				"from",
 				fields[4],
@@ -55,12 +55,14 @@ func day7() {
 	x, y := search("SHOVEL", graph)
 	fmt.Println(x, y)
 
+	// turn the whole graph into a system of equations
+
 }
 
 func search(node string, graph map[string][]string) (int, int) {
 
 	location := graph[node]
-	fmt.Println(location)
+
 	if location[0] == "at" {
 		x, _ := strconv.Atoi(location[1])
 		y, _ := strconv.Atoi(location[2])
